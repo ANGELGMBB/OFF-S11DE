@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vestidor &amp; Citas — OFF S11DE | Barber Club</title>
+  <link rel="stylesheet" href="agendar.css" />
+</head>
+<body>
+
+  <div class="vestidor-shell">
+    <!-- HEADER SUPERIOR -->
+    <header class="top-header">
+      <div class="header-left">
+        <a href="index.html" class="brand-wordmark" title="Volver al inicio">
+          <span class="word-off">OFF</span>
+          <span class="word-s11de">S11DE</span>
+        </a>
+        <a href="index.html" class="back-link">← Volver al inicio</a>
+      </div>
+
+      <div class="header-right">
+        <button type="button" class="theme-switch" id="themeToggle" title="Cambiar entre tonos Naranja y Cancha">
+          🎨 Color: Naranja
+        </button>
+
+        <a href="#temporada" class="profile-btn">
+          <span class="profile-circle">⚽</span>
+          <span>Perfil</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- BANNER: BIENVENIDO AL VESTIDOR, JUGADOR (SISTEMA DE PUNTOS 3 EN 3 HASTA 30) -->
+    <section class="vestidor-banner">
+      <h1 class="vestidor-title">Bienvenido al vestidor, Jugador</h1>
+      <p class="vestidor-subtitle">
+        Elige a tu barbero titular, agenda tu próximo partido y suma 3 puntos por cada visita como en la liga.
+      </p>
+
+      <div class="minutes-box">
+        <div class="minutes-top">
+          <span class="minutes-label">Puntos del torneo (+3 pts por partido)</span>
+          <span class="minutes-score"><strong id="pointsValue">6</strong> / 30 pts</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-bar" id="pointsBar" style="width: 20%;"></div>
+        </div>
+
+        <!-- 3 Regalos del torneo: 9 pts, 18 pts, 30 pts -->
+        <div class="rewards-grid">
+          <div class="reward-tier" id="reward9">
+            <span class="reward-pts">9 pts · 3ª Visita</span>
+            <span class="reward-name">15% de descuento en la próxima visita</span>
+          </div>
+          <div class="reward-tier" id="reward18">
+            <span class="reward-pts">18 pts · 6ª Visita</span>
+            <span class="reward-name">Tratamiento especial</span>
+          </div>
+          <div class="reward-tier" id="reward30">
+            <span class="reward-pts">30 pts · 10ª Visita</span>
+            <span class="reward-name">Producto a escoger de la barbería</span>
+          </div>
+        </div>
+
+        <p class="minutes-note" id="pointsNote">
+          Llevas 6 puntos (2 visitas). Te faltan 3 puntos (1 visita) para tu primer regalo: 15% de descuento en la próxima visita.
+        </p>
+      </div>
+    </section>
+
+    <!-- 1. PRIMERO: PLANTILLA (ELEGIR BARBERO: OLANDA O KEVIN, SIN ESTRELLAS) -->
+    <section class="section-card" id="plantilla">
+      <h2 class="section-heading">1. Plantilla · Elige a tu barbero</h2>
+      <p class="section-subheading">Selecciona con quién vas a jugar tu próximo partido antes de convocar hora y día.</p>
+
+      <div class="two-col-grid">
+        <!-- Barbero 1: Olanda -->
+        <article class="inner-card selected-card" data-barber-card="Olanda">
+          <div class="icon-square">🦁</div>
+          <div class="inner-card-body">
+            <h3 class="inner-card-title">Olanda · Director técnico</h3>
+            <p class="inner-card-desc">
+              Degradados y diseños. Ha trabajado con futbolistas profesionales.
+            </p>
+            <span class="meta-pill">Corte más pedido: degradado</span>
+            <div class="status-line">
+              <span class="status-dot"></span>
+              <span>En cancha</span>
+            </div>
+            <button type="button" class="action-outline-btn fichar-btn" data-barber="Olanda">
+              Fichar a Olanda
+            </button>
+          </div>
+        </article>
+
+        <!-- Barbero 2: Kevin -->
+        <article class="inner-card" data-barber-card="Kevin">
+          <div class="icon-square">💈</div>
+          <div class="inner-card-body">
+            <h3 class="inner-card-title">Kevin · Mediocampista</h3>
+            <p class="inner-card-desc">
+              Cortes clásicos, degradados, barba y mantenimiento con precisión.
+            </p>
+            <span class="meta-pill">Corte más pedido: clásico y barba</span>
+            <div class="status-line">
+              <span class="status-dot"></span>
+              <span>En juego</span>
+            </div>
+            <button type="button" class="action-outline-btn fichar-btn" data-barber="Kevin">
+              Fichar a Kevin
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. ESQUEMAS TÁCTICOS -->
+    <section class="section-card" id="cortes">
+      <h2 class="section-heading">Esquemas tácticos</h2>
+      <p class="section-subheading">Catálogo de cortes con ficha técnica.</p>
+
+      <div class="filter-tabs" id="tacticTabs">
+        <button type="button" class="service-pill active" data-category="degradados">Degradados</button>
+        <button type="button" class="service-pill" data-category="clasicos">Clásicos</button>
+        <button type="button" class="service-pill" data-category="barba">Barba</button>
+      </div>
+
+      <div class="three-col-grid" id="tacticsGrid">
+        <!-- Jugada 1 -->
+        <article class="inner-card" data-cat="degradados">
+          <div class="icon-square">💈</div>
+          <div class="inner-card-body">
+            <h3 class="inner-card-title">Degradado medio</h3>
+            <p class="inner-card-desc">45 min · $180</p>
+            <p class="inner-card-desc">
+              Mantenimiento: cada 15 días · Cabello lacio o grueso
+            </p>
+            <button type="button" class="action-outline-btn jugada-btn" data-cut="Corte (Degradado medio)">
+              Pedir esta jugada
+            </button>
+          </div>
+        </article>
+
+        <!-- Jugada 2 -->
+        <article class="inner-card" data-cat="degradados clasicos">
+          <div class="icon-square">💈</div>
+          <div class="inner-card-body">
+            <h3 class="inner-card-title">Degradado alto</h3>
+            <p class="inner-card-desc">45 min · $180</p>
+            <p class="inner-card-desc">
+              Mantenimiento: cada 15 días · Todo tipo de cabello
+            </p>
+            <button type="button" class="action-outline-btn jugada-btn" data-cut="Corte (Degradado alto)">
+              Pedir esta jugada
+            </button>
+          </div>
+        </article>
+
+        <!-- Jugada 3 -->
+        <article class="inner-card" data-cat="degradados barba">
+          <div class="icon-square">💈</div>
+          <div class="inner-card-body">
+            <h3 class="inner-card-title">Degradado con textura</h3>
+            <p class="inner-card-desc">50 min · $200</p>
+            <p class="inner-card-desc">
+              Mantenimiento: cada 3 semanas · Cabello rizado
+            </p>
+            <button type="button" class="action-outline-btn jugada-btn" data-cut="Corte (Degradado con textura)">
+              Pedir esta jugada
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. TEMPORADA -->
+    <section class="section-card" id="temporada">
+      <h2 class="section-heading">Temporada</h2>
+      <p class="section-subheading">Tu historia como jugador (+3 puntos por cada partido jugado).</p>
+
+      <div class="season-list">
+        <div class="season-item" id="lastMatchCard">
+          <div class="icon-square">✂️</div>
+          <div>
+            <h3 class="season-item-title">Último partido: hace 17 días</h3>
+            <p class="season-item-desc">Degradado medio con textura arriba (+3 pts sumados)</p>
+          </div>
+        </div>
+
+        <div class="season-item">
+          <div class="icon-square">🔔</div>
+          <div>
+            <h3 class="season-item-title">Es momento de prepararte</h3>
+            <p class="season-item-desc">
+              Ya pasaron 15 días. Agenda tu siguiente encuentro para llegar a 9 puntos y ganar 15% de descuento.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ALINEACIÓN TITULAR -->
+    <section class="section-card" id="alineacion">
+      <h2 class="section-heading">Alineación titular</h2>
+      <p class="section-subheading">
+        Fotos de clientes desde el Photo Spot. Etiqueta @offs11de y aparece aquí.
+      </p>
+
+      <div class="three-col-grid">
+        <article class="inner-card">
+          <div class="icon-square">📸</div>
+          <div class="inner-card-body">
+            <h3 class="inner-card-title">@cliente_01</h3>
+            <p class="inner-card-desc">Corte nuevo, playera de fondo y listo.</p>
+          </div>
+        </article>
+
+        <article class="inner-card">
+          <div class="icon-square">📸</div>
+          <div class="inner-card-body">
+            <h3 class="inner-card-title">@cliente_02</h3>
+            <p class="inner-card-desc">Degradado con barba perfilada.</p>
+          </div>
+        </article>
+
+        <article class="inner-card">
+          <div class="icon-square">📸</div>
+          <div class="inner-card-body">
+            <h3 class="inner-card-title">@cliente_03</h3>
+            <p class="inner-card-desc">Primer corte como parte del club.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. HASTA ABAJO: CONVOCATORIA (ELEGIR DÍA, HORA Y SERVICIO) -->
+    <section class="section-card" id="convocatoria">
+      <h2 class="section-heading">Convocatoria · Elige día y hora</h2>
+      <p class="section-subheading">
+        Atención de Lunes a Sábado de 11:00 am a 1:00 pm y de 3:00 pm a 7:00 pm.
+      </p>
+
+      <div class="convocatoria-layout">
+        <div>
+          <p class="field-label">Día del partido (Lunes a Sábado)</p>
+          <!-- Selector de días: Lunes a Sábado activos, Domingo cerrado -->
+          <div class="days-grid" id="daysGrid">
+            <button type="button" class="day-btn active" data-day="Lun 16">
+              <span class="day-name">Lun</span>
+              <span class="day-num">16</span>
+            </button>
+            <button type="button" class="day-btn" data-day="Mar 17">
+              <span class="day-name">Mar</span>
+              <span class="day-num">17</span>
+            </button>
+            <button type="button" class="day-btn" data-day="Mié 18">
+              <span class="day-name">Mié</span>
+              <span class="day-num">18</span>
+            </button>
+            <button type="button" class="day-btn" data-day="Jue 19">
+              <span class="day-name">Jue</span>
+              <span class="day-num">19</span>
+            </button>
+            <button type="button" class="day-btn" data-day="Vie 20">
+              <span class="day-name">Vie</span>
+              <span class="day-num">20</span>
+            </button>
+            <button type="button" class="day-btn" data-day="Sáb 21">
+              <span class="day-name">Sáb</span>
+              <span class="day-num">21</span>
+            </button>
+            <button type="button" class="day-btn" data-day="Dom 22" disabled title="Domingo cerrado">
+              <span class="day-name">Dom</span>
+              <span class="day-num">22</span>
+            </button>
+          </div>
+
+          <p class="field-label">
+            Horarios disponibles de <strong id="selectedBarberLabel" style="color:#fff;">Olanda</strong>
+          </p>
+          <p class="schedule-hint">Turno mañana: 11:00 am – 1:00 pm · Turno tarde: 3:00 pm – 7:00 pm</p>
+
+          <!-- Selector de horarios: 11am a 1pm y 3pm a 7pm -->
+          <div class="times-grid" id="timesGrid">
+            <button type="button" class="time-btn" data-time="11:00 AM">11:00 AM</button>
+            <button type="button" class="time-btn" data-time="12:00 PM">12:00 PM</button>
+            <button type="button" class="time-btn active" data-time="1:00 PM">1:00 PM</button>
+            <button type="button" class="time-btn" data-time="3:00 PM">3:00 PM</button>
+            <button type="button" class="time-btn" data-time="4:00 PM">4:00 PM</button>
+            <button type="button" class="time-btn" data-time="5:00 PM">5:00 PM</button>
+            <button type="button" class="time-btn" data-time="6:00 PM">6:00 PM</button>
+            <button type="button" class="time-btn" data-time="7:00 PM">7:00 PM</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="field-label">Servicio</p>
+
+          <!-- Selector de servicio -->
+          <div class="services-row" id="servicesGrid">
+            <button type="button" class="service-pill active" data-service="Corte">Corte</button>
+            <button type="button" class="service-pill" data-service="Barba">Barba</button>
+            <button type="button" class="service-pill" data-service="Perfilado">Perfilado</button>
+            <button type="button" class="service-pill" data-service="Corte + barba">Corte + barba</button>
+          </div>
+
+          <button type="button" class="submit-booking-btn" id="confirmBookingBtn">
+            Agendar cita (+3 puntos)
+          </button>
+
+          <div class="booking-feedback" id="bookingFeedback"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR EN EL NUEVO ORDEN -->
+  <nav class="bottom-dock">
+    <a href="#plantilla" class="dock-item active">
+      <span class="dock-icon">👥</span>
+      <span>Plantilla</span>
+    </a>
+    <a href="#cortes" class="dock-item">
+      <span class="dock-icon">✂️</span>
+      <span>Cortes</span>
+    </a>
+    <a href="#temporada" class="dock-item">
+      <span class="dock-icon">📈</span>
+      <span>Temporada</span>
+    </a>
+    <a href="#alineacion" class="dock-item">
+      <span class="dock-icon">🏆</span>
+      <span>Alineación</span>
+    </a>
+    <a href="#convocatoria" class="dock-item">
+      <span class="dock-icon">📅</span>
+      <span>Convocatoria</span>
+    </a>
+  </nav>
+
+  <script>
+    // Estado de la reserva y puntos (de 3 en 3 hasta 30)
+    const state = {
+      barber: 'Olanda',
+      day: 'Lun 16',
+      time: '1:00 PM',
+      service: 'Corte',
+      points: 6
+    };
+
+    function updatePointsUI(pts) {
+      document.getElementById('pointsValue').textContent = pts;
+      const pct = Math.min(100, Math.round((pts / 30) * 100));
+      document.getElementById('pointsBar').style.width = pct + '%';
+
+      document.getElementById('reward9').classList.toggle('unlocked', pts >= 9);
+      document.getElementById('reward18').classList.toggle('unlocked', pts >= 18);
+      document.getElementById('reward30').classList.toggle('unlocked', pts >= 30);
+
+      const noteEl = document.getElementById('pointsNote');
+      if (pts === 30) {
+        noteEl.textContent = '🏆 ¡Llegaste a 30 puntos (10ª visita)! Ganaste un PRODUCTO A ESCOGER de la barbería.';
+      } else if (pts >= 18) {
+        const missing = 30 - pts;
+        const visits = missing / 3;
+        noteEl.textContent = `✨ ¡Regalo de 18 pts desbloqueado (Tratamiento especial)! Te faltan ${missing} pts (${visits} visita${visits > 1 ? 's' : ''}) para tu producto a escoger (30 pts).`;
+      } else if (pts >= 9) {
+        const missing = 18 - pts;
+        const visits = missing / 3;
+        noteEl.textContent = `🎉 ¡Regalo de 9 pts desbloqueado (15% de descuento en la próxima visita)! Te faltan ${missing} pts (${visits} visita${visits > 1 ? 's' : ''}) para el tratamiento especial (18 pts).`;
+      } else {
+        const missing = 9 - pts;
+        const visits = missing / 3;
+        noteEl.textContent = `Llevas ${pts} puntos. Te faltan ${missing} puntos (${visits} visita${visits > 1 ? 's' : ''}) para tu primer regalo: 15% de descuento en la próxima visita.`;
+      }
+    }
+
+    // 1. Fichar barbero de la Plantilla (Olanda o Kevin)
+    document.querySelectorAll('.fichar-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.barber = btn.dataset.barber;
+        document.getElementById('selectedBarberLabel').textContent = state.barber;
+        document.querySelectorAll('[data-barber-card]').forEach(card => {
+          card.classList.toggle('selected-card', card.dataset.barberCard === state.barber);
+        });
+        document.getElementById('convocatoria').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Selección de día (Lunes a Sábado)
+    document.querySelectorAll('#daysGrid .day-btn:not(:disabled)').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#daysGrid .day-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.day = btn.dataset.day;
+      });
+    });
+
+    // Selección de hora (11:00 AM a 1:00 PM y 3:00 PM a 7:00 PM)
+    document.querySelectorAll('#timesGrid .time-btn:not(:disabled)').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#timesGrid .time-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.time = btn.dataset.time;
+      });
+    });
+
+    // Selección de servicio
+    document.querySelectorAll('#servicesGrid .service-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#servicesGrid .service-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.service = btn.dataset.service;
+      });
+    });
+
+    // Pedir jugada desde Esquemas tácticos
+    document.querySelectorAll('.jugada-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.service = btn.dataset.cut;
+        document.querySelectorAll('#servicesGrid .service-pill').forEach(b => {
+          b.classList.toggle('active', b.dataset.service === 'Corte');
+        });
+        document.getElementById('convocatoria').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Pestañas de Esquemas tácticos
+    document.querySelectorAll('#tacticTabs .service-pill').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#tacticTabs .service-pill').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+
+    // Confirmar cita (+3 puntos como un partido, límite 30)
+    document.getElementById('confirmBookingBtn').addEventListener('click', () => {
+      state.points = state.points >= 30 ? 3 : state.points + 3;
+      updatePointsUI(state.points);
+
+      const feedback = document.getElementById('bookingFeedback');
+      const msg = `Hola OFF S11DE, quiero agendar mi cita con ${state.barber}: ${state.service} el día ${state.day} a las ${state.time}.`;
+      const waUrl = `https://wa.me/522211895640?text=${encodeURIComponent(msg)}`;
+
+      let rewardBadge = '';
+      if (state.points === 9) {
+        rewardBadge = '<br/>🎁 <strong>¡Premio alcanzado (9 pts / 3ª visita)!</strong> Ganaste 15% de descuento en tu próxima visita.';
+      } else if (state.points === 18) {
+        rewardBadge = '<br/>🎁 <strong>¡Premio alcanzado (18 pts / 6ª visita)!</strong> Ganaste un Tratamiento especial.';
+      } else if (state.points === 30) {
+        rewardBadge = '<br/>🏆 <strong>¡Campeón del torneo (30 pts / 10ª visita)!</strong> Ganaste un Producto a escoger de la barbería.';
+      }
+
+      feedback.innerHTML = `
+        <strong>✅ ¡Convocatoria agendada (+3 pts)!</strong><br/>
+        <span><strong>Barbero:</strong> ${state.barber} · <strong>Servicio:</strong> ${state.service}</span><br/>
+        <span><strong>Día:</strong> ${state.day} · <strong>Hora:</strong> ${state.time}</span><br/>
+        <span><strong>Puntos acumulados:</strong> ${state.points} / 30 pts</span>
+        ${rewardBadge}<br/>
+        <a href="${waUrl}" target="_blank" rel="noopener noreferrer">Confirmar cita por WhatsApp →</a>
+      `;
+      feedback.classList.add('visible');
+    });
+
+    // Cambio de tema entre Naranja (página principal) y Cancha (verde PDF)
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const isCancha = document.body.classList.toggle('theme-cancha');
+      themeToggle.textContent = isCancha ? '🎨 Color: Cancha' : '🎨 Color: Naranja';
+    });
+  </script>
+
+</body>
+</html>
